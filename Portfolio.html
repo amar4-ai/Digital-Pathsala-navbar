@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intro Animation</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body {
+      background-color: #f8f9fa;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .intro-text {
+      font-size: 2rem;
+      font-weight: bold;
+      color: #343a40;
+    }
+    .word {
+      opacity: 0;
+      transition: opacity 0.5s ease-in-out;
+      margin-right: 8px;
+    }
+    .word.visible {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container text-center">
+  <div id="intro" class="intro-text d-flex flex-wrap justify-content-center"></div>
+</div>
+
+<script>
+  const sentence = "Welcome to you in my mini website";
+  const words = sentence.split(" ");
+  const container = document.getElementById("intro");
+
+  words.forEach((word, index) => {
+    const span = document.createElement("span");
+    span.classList.add("word");
+    span.textContent = word;
+    container.appendChild(span);
+
+    setTimeout(() => {
+      span.classList.add("visible");
+    }, index * 600); // adjust speed here (600ms per word)
+  });
+</script>
+
+</body>
+</html>

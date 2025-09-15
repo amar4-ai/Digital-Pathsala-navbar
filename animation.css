@@ -1,0 +1,21 @@
+.box{
+     background-color: red;
+    height: 50px;
+   width: 50px;
+    animation: Helloworld 10s ease-in;
+       
+}
+@keyframes Helloworld {
+    0%{
+    
+        
+
+    }
+    50% {
+        color: aqua;
+    }
+    100%{
+        color: 100%;
+    }
+
+}
